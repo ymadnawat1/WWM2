@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Walk With Me | PBL 2026</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+body{background:#020617;color:#f8fafc;font-family:'Plus Jakarta Sans',sans-serif;scroll-behavior:smooth}
+.glass{background:rgba(255,255,255,.04);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.08)}
+.gradient-text{background:linear-gradient(90deg,#60a5fa,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.fade{opacity:0;transform:translateY(40px);transition:1s}
+.show{opacity:1;transform:none}
+</style>
+</head>
+
+<body>
+
+<nav class="fixed w-full z-50 glass border-b border-slate-800/50 px-8 py-4 flex justify-between items-center">
+<div>
+<h1 class="text-xl font-black uppercase">PBL <span class="text-blue-500">2026</span></h1>
+<p class="text-[10px] text-slate-400">Department of Computer Science & Engineering</p>
+</div>
+<div class="hidden md:flex gap-8 text-[11px] uppercase tracking-widest font-bold opacity-70">
+<a href="#intro">Intro</a>
+<a href="#problem">Problem</a>
+<a href="#solution">Solution</a>
+<a href="#architecture">Architecture</a>
+</div>
+</nav>
+
+<main class="max-w-6xl mx-auto px-6 pt-40 pb-24 space-y-32">
+
+<!-- HERO -->
+<section class="text-center fade">
+<h1 class="text-7xl font-extrabold uppercase gradient-text">Walk With Me</h1>
+<p class="text-slate-400 italic mt-4 text-lg">AI Powered Indoor Navigation for Blind Individuals</p>
+
+<!-- COLOURED ILLUSTRATIONS -->
+<div class="grid md:grid-cols-3 gap-8 mt-12">
+
+<div class="glass p-8 rounded-3xl border-t-4 border-blue-500">
+<i class="fas fa-eye-slash text-5xl text-blue-400 mb-4"></i>
+<h3 class="font-bold text-blue-300 mb-2">Accessibility</h3>
+<p class="text-slate-400 text-sm">Designed to empower visually impaired individuals with inclusive technology.</p>
+</div>
+
+<div class="glass p-8 rounded-3xl border-t-4 border-purple-500">
+<i class="fas fa-robot text-5xl text-purple-400 mb-4"></i>
+<h3 class="font-bold text-purple-300 mb-2">AI + Voice</h3>
+<p class="text-slate-400 text-sm">Speech recognition and NLP enable natural voice-based interaction.</p>
+</div>
+
+<div class="glass p-8 rounded-3xl border-t-4 border-green-500">
+<i class="fas fa-route text-5xl text-green-400 mb-4"></i>
+<h3 class="font-bold text-green-300 mb-2">Smart Navigation</h3>
+<p class="text-slate-400 text-sm">Real-time routing using sensors, GPS, and altitude for indoor accuracy.</p>
+</div>
+
+</div>
+
+<div class="mt-10 text-slate-300">
+<p><strong>Submitted By:</strong> Yashwardhan Madnawat</p>
+<p>Registration No: 2427030682</p>
+<p class="mt-2"><strong>Supervised By:</strong> Ms. Kirti Paliwal</p>
+</div>
+</section>
+
+<!-- INTRODUCTION -->
+<section id="intro" class="glass p-12 rounded-3xl fade">
+<h2 class="text-4xl font-bold mb-6">Introduction</h2>
+<p class="text-slate-400 leading-relaxed text-justify">
+This project aims to develop a mobile application that enables blind individuals to navigate indoor spaces independently using voice-guided assistance. Traditional accessibility tools like braille signs and tactile paths are insufficient in large multi-floor buildings.
+</p>
+<p class="text-slate-400 mt-4 text-justify">
+By combining voice input, GPS, and altitude data, the app determines the user’s location and provides real-time step-by-step audio directions. The system integrates speech recognition, NLP, sensor fusion, and dynamic routing algorithms.
+</p>
+</section>
+
+<!-- PROBLEM + LITERATURE -->
+<section id="problem" class="grid md:grid-cols-2 gap-10 fade">
+<div class="glass p-10 rounded-3xl">
+<h2 class="text-3xl font-bold mb-4">Problem Statement</h2>
+<ul class="text-slate-400 list-disc ml-6 space-y-3">
+<li>Blind individuals struggle in complex indoor environments.</li>
+<li>Existing accessibility tools are insufficient.</li>
+<li>Multi-floor buildings increase difficulty.</li>
+<li>Dependence reduces autonomy and confidence.</li>
+</ul>
+</div>
+
+<div class="glass p-10 rounded-3xl">
+<h2 class="text-3xl font-bold mb-4">Literature Review</h2>
+<ul class="text-slate-400 list-disc ml-6 space-y-3">
+<li>Smartphone indoor navigation is scalable.</li>
+<li>Speech recognition and NLP enable adaptive navigation.</li>
+<li>Sensor fusion increases accuracy.</li>
+<li>Audio and haptic feedback enhance accessibility.</li>
+</ul>
+</div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution" class="glass p-12 rounded-3xl fade">
+<h2 class="text-4xl font-bold mb-6">Proposed Solution</h2>
+<div class="grid md:grid-cols-2 gap-10">
+<div>
+<h3 class="text-blue-400 font-semibold mb-3">Key Features</h3>
+<ul class="text-slate-400 list-disc ml-6 space-y-2">
+<li>Voice command input.</li>
+<li>Real-time indoor navigation.</li>
+<li>GPS + Altitude-based localization.</li>
+<li>Dynamic routing and adaptability.</li>
+<li>Accessible and intuitive interface.</li>
+</ul>
+</div>
+<div>
+<p class="text-slate-400">
+Users speak their destination. The system detects their location and floor level and provides step-by-step audio navigation that adapts dynamically.
+</p>
+</div>
+</div>
+</section>
+
+<!-- ARCHITECTURE WITH VISUALS -->
+<section id="architecture" class="fade">
+<h2 class="text-4xl font-bold mb-10 text-center">System Architecture</h2>
+<div class="grid md:grid-cols-2 gap-8">
+
+<div class="glass p-10 rounded-3xl">
+<h3 class="text-xl font-semibold mb-4 text-blue-400">Voice Input</h3>
+<div class="flex gap-4">
+<i class="fas fa-microphone text-3xl text-blue-500"></i>
+<p class="text-slate-400">Speech recognition converts voice into commands for accessible interaction.</p>
+</div>
+</div>
+
+<div class="glass p-10 rounded-3xl">
+<h3 class="text-xl font-semibold mb-4 text-purple-400">NLP & Routing</h3>
+<div class="flex gap-4">
+<i class="fas fa-brain text-3xl text-purple-500"></i>
+<p class="text-slate-400">Understands user intent and generates optimal routes.</p>
+</div>
+</div>
+
+<div class="glass p-10 rounded-3xl">
+<h3 class="text-xl font-semibold mb-4 text-green-400">Sensor Fusion</h3>
+<div class="flex gap-4">
+<i class="fas fa-map-marked-alt text-3xl text-green-500"></i>
+<p class="text-slate-400">Combines GPS, motion, and altitude sensors for localization.</p>
+</div>
+</div>
+
+<div class="glass p-10 rounded-3xl">
+<h3 class="text-xl font-semibold mb-4 text-orange-400">Audio Output</h3>
+<div class="flex gap-4">
+<i class="fas fa-headphones text-3xl text-orange-500"></i>
+<p class="text-slate-400">Provides real-time step-by-step voice navigation.</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- UI PREVIEW -->
+<section class="fade">
+<h2 class="text-4xl font-bold text-center mb-10">App UI Preview</h2>
+<div class="glass p-10 rounded-3xl text-center">
+<p class="text-slate-400 mb-6">Explore the working UI prototype.</p>
+<a href="https://creao-build-studio-production.s3-us-west-2.amazonaws.com/agentapp-static/88019370-f0b1-709f-d29f-1accfd2efc9f/8M71sw-l3L/walk_with_me_ui.html" target="_blank" class="px-8 py-4 bg-blue-600 rounded-xl font-semibold hover:bg-blue-500">View UI Prototype</a>
+</div>
+</section>
+
+<!-- OBJECTIVES -->
+<section class="glass p-12 rounded-3xl fade">
+<h2 class="text-3xl font-bold mb-4">Objectives</h2>
+<ul class="text-slate-400 list-disc ml-6 space-y-3">
+<li>Develop indoor navigation system.</li>
+<li>Enable voice-based control.</li>
+<li>Improve accessibility.</li>
+<li>Provide adaptive routing.</li>
+</ul>
+</section>
+
+<section class="text-center fade">
+<h2 class="text-5xl font-bold gradient-text">Thank You</h2>
+</section>
+
+</main>
+
+<footer class="text-center py-10 text-slate-500">Manipal University Jaipur • 2026</footer>
+
+<script>
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')})
+});
+
+document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>

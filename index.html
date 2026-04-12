@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -167,74 +168,17 @@ Users speak their destination. The system detects their location and floor level
 </div>
 </section>
 
-<!-- UI PREVIEW -->
+<!-- WEBSITE URL & PREVIEW -->
 <section class="fade">
-<h2 class="text-4xl font-bold text-center mb-10">App UI Preview</h2>
+<h2 class="text-4xl font-bold text-center mb-10">Website URL</h2>
 <div class="glass p-10 rounded-3xl text-center">
-<p class="text-slate-400 mb-6">Explore the working UI prototype.</p>
-<a href="https://creao-build-studio-production.s3-us-west-2.amazonaws.com/agentapp-static/88019370-f0b1-709f-d29f-1accfd2efc9f/8M71sw-l3L/walk_with_me_ui.html" target="_blank" class="px-8 py-4 bg-blue-600 rounded-xl font-semibold hover:bg-blue-500">View UI Prototype</a>
-</div>
-</section>
+<p class="text-slate-400 mb-6">Explore the live indoor navigation assistant.</p>
+<a href="https://walk-withme.vercel.app/" target="_blank" class="px-8 py-4 bg-blue-600 rounded-xl font-semibold hover:bg-blue-500 inline-block mb-10">walk-withme.vercel.app</a>
 
-<!-- INTERACTIVE LIVE DEMO -->
-<section class="fade">
-<h2 class="text-4xl font-bold text-center mb-10">Live Demo</h2>
-<div class="glass p-10 rounded-3xl">
-<p class="text-slate-400 mb-6 text-center">Try the interactive mobile app interface</p>
-
-<!-- MOBILE PREVIEW CONTAINER -->
-<div class="flex justify-center">
-<div class="w-full max-w-sm bg-slate-950 rounded-3xl border-8 border-slate-800 overflow-hidden shadow-2xl">
-<div class="min-h-screen flex flex-col items-center p-4">
-
-<h1 class="text-2xl font-bold mt-4">Walk With Me</h1>
-<p class="text-sm text-slate-400 text-center mb-6">Voice Guided Indoor Navigation</p>
-
-<!-- DESTINATION -->
-<div class="w-full card p-4 rounded-2xl shadow-lg">
-<label class="text-sm text-slate-400">Enter Destination</label>
-<input id="destination" placeholder="Library / Classroom"
-class="w-full mt-2 p-3 rounded-xl bg-slate-900 border border-slate-700 text-white" />
-
-<div class="flex gap-3 mt-4">
-<button onclick="voiceInput()" class="flex-1 bg-purple-600 rounded-xl p-3 hover:bg-purple-700 transition">
-<i class="fa fa-microphone"></i> Voice
-</button>
-
-<button onclick="startNavigation()" class="flex-1 bg-blue-600 rounded-xl p-3 hover:bg-blue-700 transition">
-<i class="fa fa-location-arrow"></i> Navigate
-</button>
-</div>
+<div class="mt-4 border-8 border-slate-800 rounded-3xl overflow-hidden shadow-2xl max-w-5xl mx-auto">
+<img src="https://image.thum.io/get/width/1200/crop/800/https://walk-withme.vercel.app/" alt="Walk With Me Home Screen" class="w-full h-auto object-cover" />
 </div>
 
-<!-- STATUS -->
-<div id="status" class="text-xs text-yellow-400 mt-3 min-h-5"></div>
-
-<!-- FEATURES -->
-<div class="grid grid-cols-2 gap-4 w-full mt-6">
-<div class="card p-4 rounded-xl text-center">
-<i class="fa fa-map-marker text-purple-400 text-xl mb-2"></i>
-<p class="text-sm text-slate-300">GPS + Altitude</p>
-</div>
-
-<div class="card p-4 rounded-xl text-center">
-<i class="fa fa-headphones text-green-400 text-xl mb-2"></i>
-<p class="text-sm text-slate-300">Audio Guidance</p>
-</div>
-</div>
-
-<!-- LIVE NAVIGATION -->
-<div id="stepsContainer" class="w-full mt-6 hidden">
-<div class="card p-4 rounded-2xl">
-<h3 class="font-semibold mb-3 text-slate-200">Navigation Steps</h3>
-<div id="steps"></div>
-</div>
-</div>
-
-<p class="text-xs text-slate-500 mt-10">Connected to backend • Real routing demo</p>
-
-</div>
-</div>
 </div>
 </section>
 
@@ -265,106 +209,10 @@ entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')})
 });
 document.querySelectorAll('.fade').forEach(el=>observer.observe(el));
 
-// ===== APP UI FUNCTIONS =====
-
-const BASE_URL = "http://localhost:5000";
-
-function voiceInput(){
- document.getElementById("destination").value="Library";
- speak("Destination set to Library");
-}
-
-function speak(text){
- if('speechSynthesis' in window){
-   const utter=new SpeechSynthesisUtterance(text);
-   speechSynthesis.speak(utter);
- }
-}
-
-async function startNavigation(){
- const dest=document.getElementById("destination").value;
-
- if(!dest){
-   speak("Please enter destination");
-   return;
- }
-
- document.getElementById("status").innerText="Generating route...";
-
- try{
- const response = await fetch(`${BASE_URL}/api/navigation/route`, {
-   method: "POST",
-   headers: { "Content-Type": "application/json" },
-   body: JSON.stringify({
-     buildingId: "MUJ",
-     start: { x: 0, y: 0 },
-     destination: { name: dest },
-     floor: 1
-   })
- });
-
- const data = await response.json();
- document.getElementById("status").innerText="Route ready";
- showSteps(data.steps || []);
-
- }catch(err){
- document.getElementById("status").innerText="Backend not connected. Showing demo route.";
- showSteps([
-  "Move forward 10 meters",
-  "Turn left",
-  "Walk straight",
-  "Destination reached"
- ]);
- }
-}
-
-function showSteps(steps){
- if(!steps.length) return;
-
- document.getElementById("stepsContainer").classList.remove("hidden");
-
- const container=document.getElementById("steps");
- container.innerHTML="";
-
- let i=0;
-
- function next(){
-   if(i<steps.length){
-     const div=document.createElement("div");
-     div.className="p-3 mb-2 rounded-xl bg-slate-900 text-slate-200";
-     div.innerText=steps[i];
-     container.appendChild(div);
-     speak(steps[i]);
-     i++;
-     setTimeout(next,2500);
-   }
- }
-
- next();
-}
-
-function sendLocation(){
- if(!navigator.geolocation) return;
-
- navigator.geolocation.getCurrentPosition(async pos => {
-   const { latitude, longitude } = pos.coords;
-   try{
-   await fetch(`${BASE_URL}/api/navigation/location`, {
-     method:"POST",
-     headers:{"Content-Type":"application/json"},
-     body: JSON.stringify({
-       latitude,
-       longitude,
-       altitude: 10
-     })
-   });
-   }catch(e){}
- });
-}
-
-setInterval(sendLocation, 10000);
+// UI functions removed.
 
 </script>
 
 </body>
 </html>
+
